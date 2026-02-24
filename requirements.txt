@@ -1,0 +1,48 @@
+# Core dependencies
+python-dotenv>=1.0.0
+pyyaml>=6.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# Git operations
+GitPython>=3.1.40
+pygithub>=1.59.0
+
+# Observability integrations
+sentry-sdk>=1.40.0
+datadog-api-client>=2.20.0
+boto3>=1.34.0  # For CloudWatch
+
+# Code analysis
+ast-comments>=1.1.1
+tree-sitter>=0.20.4
+tree-sitter-python>=0.20.4
+
+# Testing and execution
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+docker>=6.1.0
+kubernetes>=28.1.0
+
+# LLM and AI
+openai>=1.10.0
+anthropic>=0.18.0
+
+# Video generation
+moviepy>=1.0.3
+pillow>=10.0.0
+
+# Workflow orchestration
+temporalio>=1.5.0
+
+# Utilities
+requests>=2.31.0
+httpx>=0.25.0
+tenacity>=8.2.0
+rich>=13.7.0
+click>=8.1.7
+
+# Development
+black>=23.12.0
+ruff>=0.1.8
+mypy>=1.7.0

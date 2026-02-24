@@ -1,0 +1,92 @@
+# AutoMedic AI Default Configuration
+
+# Repository settings
+repo:
+  url: "https://github.com/yourorg/yourrepo"
+  service_name: "api-service"
+  environment: "production"
+  base_branch: "main"
+  branch_prefix: "autofix"
+
+# Safety settings
+safety:
+  max_severity_auto_fix: "medium"  # low, medium, high, critical
+  max_loc_change: 100
+  max_files_change: 5
+  risk_threshold_auto_merge: 20.0
+  risk_threshold_pr: 50.0
+  
+  # Denylist paths (cannot be auto-fixed)
+  denylist_paths:
+    - "auth"
+    - "authentication"
+    - "authorization"
+    - "payment"
+    - "billing"
+    - "crypto"
+    - "encryption"
+    - "security"
+    - "acl"
+    - "permission"
+  
+  # Denylist patterns
+  denylist_patterns:
+    - "secret"
+    - "password"
+    - "token"
+    - "key"
+
+# Test settings
+testing:
+  test_command: "pytest"
+  test_timeout: 300  # seconds
+  test_dir: "tests"
+
+# Deployment settings
+deployment:
+  topology: "docker-compose"  # docker-compose, helm, terraform
+  canary_enabled: false
+  canary_duration: 300  # seconds
+
+# Observability integrations
+observability:
+  sentry:
+    enabled: false
+    dsn: ""
+    organization: ""
+  
+  datadog:
+    enabled: false
+    api_key: ""
+    app_key: ""
+  
+  cloudwatch:
+    enabled: false
+    region: "us-east-1"
+    log_group: ""
+
+# Git settings
+git:
+  token: ""  # GitHub/GitLab token
+  username: ""
+  email: "automedic@example.com"
+
+# LLM settings (for fix generation)
+llm:
+  provider: "openai"  # openai, anthropic
+  model: "gpt-4"
+  api_key: ""
+  temperature: 0.2
+  max_tokens: 2000
+
+# Workflow settings
+workflow:
+  mode: "suggest"  # observe, suggest, auto-merge, emergency
+  max_hypotheses: 5
+  max_patch_attempts: 3
+  enable_video_explanation: true
+
+# Learning settings
+learning:
+  enabled: true
+  knowledge_base_path: "./knowledge_base"

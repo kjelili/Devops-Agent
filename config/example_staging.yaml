@@ -1,0 +1,88 @@
+# AutoMedic AI - Staging Configuration Example
+# This is an example configuration for a staging environment
+# More permissive than production to allow testing
+
+# Repository settings
+repo:
+  url: "https://github.com/myorg/api-service"
+  service_name: "api-service"
+  environment: "staging"
+  base_branch: "develop"
+  branch_prefix: "autofix"
+
+# Safety settings - More permissive for staging
+safety:
+  max_severity_auto_fix: "medium"  # Allow medium severity in staging
+  max_loc_change: 100
+  max_files_change: 5
+  risk_threshold_auto_merge: 25.0  # Higher threshold for staging
+  risk_threshold_pr: 60.0
+  
+  # Denylist paths (cannot be auto-fixed)
+  denylist_paths:
+    - "auth"
+    - "payment"
+    - "crypto"
+    - "security"
+  
+  # Denylist patterns
+  denylist_patterns:
+    - "secret"
+    - "password"
+    - "token"
+
+# Test settings
+testing:
+  test_command: "pytest"
+  test_timeout: 300
+  test_dir: "tests"
+
+# Deployment settings
+deployment:
+  topology: "docker-compose"
+  canary_enabled: true
+  canary_duration: 300  # 5 minutes for staging
+  allow_auto_deploy: true  # Allow auto-deploy in staging
+
+# Observability integrations
+observability:
+  sentry:
+    enabled: true
+    dsn: "${SENTRY_DSN}"
+    organization: "myorg"
+  
+  datadog:
+    enabled: false
+    api_key: ""
+    app_key: ""
+  
+  cloudwatch:
+    enabled: false
+    region: "us-east-1"
+    log_group: ""
+
+# Git settings
+git:
+  token: "${GITHUB_TOKEN}"
+  username: "automedic-bot"
+  email: "automedic@myorg.com"
+
+# LLM settings
+llm:
+  provider: "openai"
+  model: "gpt-4"
+  api_key: "${OPENAI_API_KEY}"
+  temperature: 0.2
+  max_tokens: 2000
+
+# Workflow settings
+workflow:
+  mode: "auto-merge"  # Auto-merge mode for staging
+  max_hypotheses: 5
+  max_patch_attempts: 3
+  enable_video_explanation: true
+
+# Learning settings
+learning:
+  enabled: true
+  knowledge_base_path: "./knowledge_base"
